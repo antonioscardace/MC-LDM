@@ -15,7 +15,7 @@
 </div>
 <br/>
 
-Alzheimer’s disease (AD) progresses non-linearly over decades, with substantial inter-patient variability, making personalized brain trajectory forecasting crucial for care planning and clinical trial design. Building on [BrLP](https://github.com/LemuelPuglisi/BrLP), **MC-LDM** extends latent diffusion-based MRI forecasting through multimodal conditioning. During training, the model learns from MRI volumes, patient metadata, and additional information from tau-PET, CDR scores, and APOE ε4 status. At inference, it requires only baseline MRI and patient metadata to generate personalized future MRI forecasts, without relying on additional PET scans or clinical assessments. MC-LDM achieves an **18% reduction** in regional volumetric MAE compared with the second-best baseline.
+Alzheimer’s disease progresses non-linearly over decades, with marked inter-patient variability, making personalized spatiotemporal brain forecasting crucial for care planning and clinical trial design. Building on [BrLP](https://github.com/LemuelPuglisi/BrLP), **MC-LDM** extends latent diffusion-based MRI forecasting through multimodal conditioning. During training, the model learns from MRI volumes, patient metadata, and additional information from tau-PET, CDR scores, and APOE ε4 status. At inference, it requires only baseline MRI and patient metadata to generate personalized future MRI forecasts, without relying on additional PET scans or clinical assessments. MC-LDM achieves an **18% reduction** in regional volumetric MAE compared with the second-best baseline.
 
 ## Installation
 
@@ -32,7 +32,7 @@ pip install -e .
 ## Training
 
 <p align="center">
-    <img src="docs/images/pipeline.png" alt="Pipeline overview" width="85%"/>
+    <img src="docs/images/pipeline.png" alt="Pipeline overview" width="90%"/>
 </p>
 
 Training MC-LDM proceeds in three sequential stages: **(A)** fine-tuning the LDM via LoRA; **(B)** training ControlNet with the autoencoder, UNet, and LoRA weights frozen; and **(C)** fitting the auxiliary biomarker predictors. Train the model on your own multimodal dataset using the commands below, and monitor training progress with `Weights & Biases (W&B)`. The pre-trained BrLP models are available [here](https://github.com/LemuelPuglisi/BrLP).
