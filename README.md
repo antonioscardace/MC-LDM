@@ -39,24 +39,25 @@ Training MC-LDM proceeds in three sequential stages: **(A)** fine-tuning the LDM
 
 ```console
 python scripts/train_diffusion_lora.py \
-  --dataset_csv data/dataset.csv \
   --exp_name EXP_NAME \
+  --dataset_csv data/dataset.csv \
+  --diff_ckpt models/latentdiffusion.pth \
   [OPTIONS]
 ```
 
 ```console
 python scripts/train_controlnet.py \
-  --dataset_csv data/dataset.csv \
-  --lora_ckpt models/lora.pth \
   --exp_name EXP_NAME \
+  --dataset_csv data/dataset_longitudinal.csv \
+  --diff_ckpt models/latentdiffusion.pth \
+  --lora_ckpt models/lora.pth \
   [OPTIONS]
 ```
 
 ```console
 python scripts/train_predictors.py \
   --dataset_csv data/dataset.csv \
-  --output_dir models/ \
-  [OPTIONS]
+  --output_dir models/ 
 ```
 
 ## Usage
@@ -65,13 +66,19 @@ To execute the standalone inference pipeline for the MC-LDM pipeline, run the fo
 
 ```console
 python scripts/predict.py \
-  --subject_csv history.csv \
-  --output_path results/ \
+  --subject_csv data/subject/history.csv \
+  --output_path results/forecast.nii.gz \
+  --ae_ckpt models/autoencoder.pth \
+  --diff_ckpt models/latentdiffusion.pth \
   --lora_ckpt models/lora.pth \
   --cnet_ckpt models/controlnet.pth \
   --svr_amygdala models/svr_amygdala_mean_uptake.pkl \
   --svr_hippocampus models/svr_hippocampus_mean_uptake.pkl \
-  --mlp_cdr models/mlp_cdr_global.pkl
+  --mlp_cdr models/mlp_cdr_global.pkl \
+  --dcm_cn models/dcm_cn.json \
+  --dcm_mci models/dcm_mci.json \
+  --dcm_ad models/dcm_ad.json \
+  --atlas_map data/synthseg_code_map.json \
   --target_age 85 \
   --m 8
 ```
