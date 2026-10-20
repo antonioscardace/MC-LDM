@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcldm"
+version = "1.0.0"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+description = "Official Implementation of << Multimodal-Conditioned Latent Diffusion Models for Spatiotemporal Brain MRI Forecasting >>"
+keywords = ["deep learning", "medical imaging", "generative models", "disease progression model", "spatiotemporal model"]
+authors = [{ name = "Antonio Scardace", email = "antonio.scardace@phd.unict.it" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "leaspy @ git+https://git@github.com/LemuelPuglisi/leaspy-clone",
+    "joblib==1.4.2",
+    "matplotlib==3.9.2",
+    "monai==1.4.0",
+    "monai-generative==0.2.3",
+    "nibabel==5.3.2",
+    "numpy==1.26.4",
+    "nvidia-ml-py==13.610.43",
+    "open-clip-torch==3.2.0",
+    "opencv-python==4.9.0.80",
+    "pandas==2.2.3",
+    "peft==0.21.2",
+    "psutil==7.0.0",
+    "scikit-image==0.24.0",
+    "scikit-learn==1.6.0",
+    "scipy==1.18.1",
+    "seaborn==0.13.2",
+    "tensorboard==2.18.0",
+    "torch>=2.1.0",
+    "torchvision==0.21.0",
+    "tqdm==4.67.1",
+    "wandb==0.22.3"
+]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+namespaces = true
