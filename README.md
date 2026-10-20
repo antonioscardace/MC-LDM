@@ -15,9 +15,7 @@
 </div>
 <br/>
 
-Because Alzheimer's disease (AD) progresses non-linearly over decades, with large differences between patients, forecasting individual brain trajectories is essential for **personalized care planning** and **clinical trial design**. In particular, it can help identify patients likely to show measurable disease progression within a trial, improving participant selection and the ability to detect treatment effects.
-
-Building on [BrLP](https://github.com/LemuelPuglisi/BrLP), **MC-LDM** extends latent diffusion-based MRI forecasting through multimodal conditioning. During training, the model learns from MRI volumes, patient metadata, and additional information from tau-PET, CDR scores, and APOE ε4 status. At inference, it requires only baseline MRI and patient metadata to generate personalized future MRI forecasts, without relying on additional PET scans or clinical assessments. MC-LDM achieves an **18%** reduction in regional volumetric MAE compared with the second-best baseline.
+Alzheimer’s disease (AD) progresses non-linearly over decades, with substantial inter-patient variability, making personalized brain trajectory forecasting crucial for care planning and clinical trial design. Building on [BrLP](https://github.com/LemuelPuglisi/BrLP), **MC-LDM** extends latent diffusion-based MRI forecasting through multimodal conditioning. During training, the model learns from MRI volumes, patient metadata, and additional information from tau-PET, CDR scores, and APOE ε4 status. At inference, it requires only baseline MRI and patient metadata to generate personalized future MRI forecasts, without relying on additional PET scans or clinical assessments. MC-LDM achieves an **18% reduction** in regional volumetric MAE compared with the second-best baseline.
 
 ## Installation
 
@@ -65,8 +63,6 @@ python scripts/train_predictors.py \
 
 To execute the standalone inference pipeline for the MC-LDM pipeline, run the following command. This script predicts the future MRI of a single patient at a specified target age based on their clinical history and saves the predicted scan as a NIfTI file (3D volume).
 
-Please, remember that this software is intended for research purposes only. It is not a medical device and must not be used for diagnosis, prognosis, or any clinical decision-making.
-
 ```console
 python scripts/predict.py \
   --subject_csv history.csv \
@@ -80,9 +76,8 @@ python scripts/predict.py \
   --m 8
 ```
 
-<p align="center">
-    <img src="docs/images/difference_map.png" alt="Difference Map" width="85%"/>
-</p>
+> [!IMPORTANT]
+> Please, remember that this software is intended for research purposes only. It is not a medical device and must not be used for diagnosis, prognosis, or any clinical decision-making.
 
 ## Citation
 
