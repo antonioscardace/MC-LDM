@@ -10,7 +10,7 @@
 
 <div align="center">
     <a href="https://img.shields.io/badge/Python-3.9+-blue?style=for-the-badge" alt="Python"><img src="https://img.shields.io/badge/Python-3.9+-blue?style=for-the-badge" alt="Python"></a>
-    <a href="https://arxiv.org/abs/2610.25481"><img src="https://img.shields.io/badge/Paper-pdf-green?style=for-the-badge&logo=adobeacrobatreader&logoWidth=20&logoColor=white&color=94DD15" alt="Paper PDF"></a>
+    <a href="https://openaccess.thecvf.com/content/WACV2027/html/Scardace_Multimodal-Conditioned_Latent_Diffusion_Models_for_Spatiotemporal_Brain_MRI_Forecasting_WACV_2027_paper.html"><img src="https://img.shields.io/badge/wacv-pdf-green?style=for-the-badge&logo=adobeacrobatreader&logoWidth=20&logoColor=white&color=94DD15" alt="Paper PDF"></a>
     <a href="https://github.com/antonioscardace/MC-LDM/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge" alt="License"></a>
 </div>
 <br/>
@@ -88,15 +88,14 @@ python scripts/predict.py \
 
 ## Citation
 
-arXiv Preprint:
+WACV 2027 Proceedings:
 
 ```bib
-@misc{scardace2026mcldm,
-    title={Multimodal-Conditioned Latent Diffusion Models for Spatiotemporal Brain MRI Forecasting}, 
-    author={Antonio Scardace and Silvia Ingala and Sebastiano Battiato and Daniele Ravì},
-    year={2026},
-    eprint={2610.25481},
-    archivePrefix={arXiv},
-    url={https://arxiv.org/abs/2610.25481}
+@inproceedings{scardace2027mcldm,
+    title={Multimodal-Conditioned Latent Diffusion Models for Spatiotemporal Brain MRI Forecasting},
+    booktitle={Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+    author={Scardace, Antonio and Ingala, Silvia and Battiato, Sebastiano and Rav{\`\i}, Daniele},
+    year={2027},
+    pages={6410-6419}
 }
 ```
